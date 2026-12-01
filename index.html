@@ -75,7 +75,7 @@ button,input,select{font:inherit;color:inherit}
 .chip{display:flex;align-items:center;gap:.5em;font-weight:500;font-size:1.05em;padding:.5em .95em .5em .5em;border-radius:2em;background:#FFFFFF;color:#3C3C3C}
 .chip i{width:1.25em;height:1.25em;border-radius:50%;display:block}
 .form{background:var(--surface);border-radius:1.6em;padding:2.4em;display:flex;flex-direction:column;justify-content:center}
-.form h2{font-size:2em;font-weight:500;letter-spacing:-.02em;margin:0 0 .3em}
+.form h2{font-size:2em;font-weight:500;letter-spacing:-.02em;margin:0 0 .65em}
 .form .sub{color:var(--muted);font-size:1.15em;margin:0 0 1.6em;line-height:1.4}
 .form label{display:block;font-weight:500;font-size:1.1em;margin-bottom:.5em}
 .form input{width:100%;font-size:1.5em;padding:.65em .8em;border-radius:.6em;border:2px solid var(--line);background:var(--surface-2);outline:none;user-select:text;-webkit-user-select:text}
@@ -170,7 +170,7 @@ th{background:var(--surface-2);position:sticky;top:0;font-weight:600}
 .tabhead{position:relative;font-size:1.3em;font-weight:500;margin:0 0 .45em;line-height:1.2}
 .tabhead::before{content:"";position:absolute;left:-1.85em;top:50%;width:.62em;height:1.7em;transform:translateY(-50%);background:#00D7D2;border-radius:0 1em 1em 0}
 .cvcard h1,.cvC h1{font-size:5.2em;line-height:.9;font-weight:600;letter-spacing:-.035em;margin:0}
-.cvlede{font-size:1.28em;line-height:1.38;margin:.65em 0 0;color:#46505A;max-width:21em}
+.cvlede{font-size:1.28em;line-height:1.38;margin:.65em 0 0;color:#46505A;max-width:21em;text-wrap:balance}
 .pups{display:grid;gap:.6em;margin-top:1.5em}
 .pups h3{margin:0 0 .1em;font-size:.88em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6670}
 .pup{display:grid;grid-template-columns:2.7em 1fr;gap:.85em;align-items:center}
@@ -249,6 +249,12 @@ th{background:var(--surface-2);position:sticky;top:0;font-weight:600}
 .rs2 .rank{align-self:flex-start;background:#00D7D2;color:#3C3C3C;font-weight:600;font-size:1.2em;padding:.35em .9em;border-radius:999px}
 .rs2 .pno{margin-top:.55em;color:#5A6670;font-size:1.1em}
 .rs2 .pno b{color:#3C3C3C;font-weight:600}
+.rs2 .pname{display:flex;gap:.5em;margin-top:.5em;font-size:.9em}
+.rs2 .pname input{flex:1;min-width:0;font:inherit;font-size:1em;padding:.4em .7em;border-radius:.6em;border:2px solid #D5E0E5;background:#F2F6F8;color:#3C3C3C;outline:none;user-select:text;-webkit-user-select:text}
+.rs2 .pname input:focus{border-color:#05AFDC;background:#FFFFFF}
+.rs2 .pname button{font:inherit;font-weight:600;font-size:1em;padding:.4em 1.1em;border:0;border-radius:.6em;background:#3C3C3C;color:#FFFFFF}
+.rs2 .pname.saved{display:block;color:#5A6670;padding:.45em 0}
+.rs2 .pname.saved b{color:#3C3C3C;font-weight:600}
 .rs2 h3{margin:0 0 .5em;font-size:.88em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6670}
 .rs2 .top5{margin-top:auto}
 .rs2 ol{list-style:none;margin:0;padding:0;display:grid;gap:.3em}
@@ -257,6 +263,10 @@ th{background:var(--surface-2);position:sticky;top:0;font-weight:600}
 .rs2 li.open{background:transparent;box-shadow:inset 0 0 0 1.5px #D5E0E5;color:#8A969E}
 .rs2 .side{display:flex;flex-direction:column;gap:1em;min-height:0}
 .rs2 .recap2{padding:1.7em 1.9em;display:grid;gap:1.1em}
+.rs2 .missed{border-top:1px solid #D5E0E5;padding-top:.75em;margin-top:-.1em;color:#3C3C3C;line-height:1.3;font-size:1.05em}
+.rs2 .missed p{margin:0}
+.rs2 .missed b{font-weight:600}
+.rs2 .missed small{display:block;margin-top:.15em;font-size:.88em;opacity:.85}
 .rs2 .recap2 h3{margin:0}
 .rs2 .row{display:grid;grid-template-columns:3em 1fr;gap:1em;align-items:center}
 .rs2 .row .ic{width:3em;height:3em;border-radius:.9em;box-shadow:inset 0 0 0 1px rgba(60,60,60,.1)}
@@ -346,16 +356,16 @@ body:not(.show-review) .stage{width:min(100%, calc((100dvh - 24px) * 4 / 3))}
 .pinf input{font:inherit;font-size:1.6em;width:7em;padding:.4em .7em;border-radius:.6em;border:2px solid var(--line);background:var(--surface-2);letter-spacing:.3em}
 .pinf button{border:0;border-radius:999px;padding:.6em 1.4em;font-weight:600;cursor:pointer;background:var(--btn);color:var(--btn-ink)}
 .pinf button[type=button]{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
-.rs2 .cta{grid-template-columns:7.2em 1fr}
+.rs2 .cta{grid-template-columns:6.4em 1fr;padding:1em 1.4em}
 /* Round 18: bigger type in the power-ups card */
-.rs2 .recap2{gap:1.2em;padding:1.6em 1.9em}
+.rs2 .recap2{gap:.8em;padding:1.2em 1.9em}
 .rs2 .recap2 h3{font-size:1em}
 .rs2 .row{grid-template-columns:3.7em 1fr;gap:1.1em}
 .rs2 .row .ic{width:3.7em;height:3.7em;border-radius:1em}
 .rs2 .row .ic b{font-size:1.85em}
 .rs2 .row strong{font-size:1.4em;line-height:1.2}
 .rs2 .row span:not(.ic){font-size:1.17em;line-height:1.3;margin-top:.1em}
-.rs2 .qr.has{width:7.2em;height:7.2em;border:0;padding:.35em;background:#FFFFFF}
+.rs2 .qr.has{width:6.4em;height:6.4em;border:0;padding:.35em;background:#FFFFFF}
 .rs2 .qr.has svg{width:100%;height:100%;display:block}
 </style>
 
@@ -364,7 +374,7 @@ body:not(.show-review) .stage{width:min(100%, calc((100dvh - 24px) * 4 / 3))}
   <label>Tablet <select id="tablet"><option value="A">A (1000 to 4999)</option><option value="B">B (5000 to 9999)</option></select></label>
   <label>Cover <select id="cover"><option value="A">A · Booth photo</option><option value="B">B · Live road</option><option value="C">C · Stickers</option></select></label>
   <label>Vehicle <select id="vehicle"><option value="1">1 · Robotaxi</option><option value="2">2 · Sensing hatchback</option><option value="3">3 · Element white</option></select></label>
-  <label>Logo <select id="logo"><option value="blimp">Blimp</option><option value="gantry">Over the road</option><option value="wall">Wall sign</option><option value="none">None</option></select></label>
+  <label>Logo <select id="logo"><option value="mix">Mix (road + buildings)</option><option value="blimp">Blimp</option><option value="gantry">Over the road</option><option value="wall">Wall sign</option><option value="none">None</option></select></label>
   <label hidden>Pickups <select id="pickups"><option value="bottom">Shai + tweaks</option><option value="top">Shai</option><option value="short">Current</option></select></label>
   <label hidden>Banner <select id="banner"><option value="bottom">Bottom only</option><option value="top">Top only</option><option value="both">Both</option></select></label>
   <label><input type="checkbox" id="pause"> Pause</label>
@@ -410,14 +420,14 @@ const CONFIG = {
   staffPin: "2027",
   demoUrl: "https://events.elementfleet.com/booth/element-mobility",
   resultResetSeconds: 45,
-  consent: "We’ll use your email to follow up about Element Mobility after CES. You can unsubscribe at any time.",
+  consent: "*By playing, you agree to our Privacy Policy and occasional updates.",
   powerups: [ { t: 4, type: "conn" }, { t: 11, type: "pay" }, { t: 18, type: "opt" }, { t: 26, type: "pay" } ]
 };
 /* Capability colors use Element’s accessible pairs: #AAFFD2 / #3C3C3C, #05AFDC / #000000, #4B6478 / #FFFFFF */
 const CAPS = {
   pay:  { name: "Element Pay", color: "#AAFFD2", fg: "#3C3C3C", glow: "#00D7D2", toast: "Fuel paid, no card needed. Coin magnet on: every saving pulled in.", recap: n => "2x fuel savings, 1 fraud attempt blocked", msg: "2x fuel savings. 1 fraud attempt blocked." },
   conn: { name: "Element Connect", color: "#05AFDC", fg: "#000000", glow: "#05AFDC", toast: "Idling vans spotted. Alerts sent.", recap: n => "Live data, live automation. No installation needed!", msg: "Live data, live automation. No installation needed!" },
-  opt:  { name: "Route Optimization", color: "#4B6478", fg: "#FFFFFF", glow: "#96BED2", toast: "Best route on. Fewer miles, more savings.", recap: n => `${n} obstacle${n === 1 ? "" : "s"} routed around`, msg: "Routes dynamically optimized! Faster arrival time." }
+  opt:  { name: "Autonomous Mode", color: "#4B6478", fg: "#FFFFFF", glow: "#96BED2", toast: "Autonomous mode on. Sit back and relax.", recap: n => `Drove itself around ${n} obstacle${n === 1 ? "" : "s"}`, msg: "Your autonomous vehicle drove itself." }
 };
 const FONT = '"Euclid Circular B", sans-serif';
 
@@ -498,7 +508,7 @@ function newGame() {
     objs: [], nextZ: 26, puQ: CONFIG.powerups.map(p => ({ ...p })),
     fx: [], texts: [],
     clouds: Array.from({ length: 6 }, (_, i) => ({ x: Math.random(), y: 0.05 + Math.random() * 0.16, s: 0.6 + Math.random() * 0.8 })),
-    stats: { pay: 0, conn: 0, opt: 0, idle: 0, dodged: 0, coins: 0, crashes: 0 }
+    stats: { pay: 0, conn: 0, opt: 0, idle: 0, dodged: 0, coins: 0, crashes: 0, missed: 0 }
   };
 }
 
@@ -602,6 +612,7 @@ function update(dt) {
       }
     }
     if (running && G.opt > 0 && !o.counted && (o.type === "cone" || (o.type === "idle" && !o.alerted)) && rz < PZ - 0.5) { o.counted = true; G.stats.dodged++; }
+    if (running && o.type === "coin" && !o.missed && rz < PZ - 0.5) { o.missed = true; G.stats.missed = (G.stats.missed || 0) + 1; }
     if (rz < 0.5) o.alive = false;
   }
   G.objs = G.objs.filter(o => o.alive);
@@ -678,7 +689,7 @@ function drawScene() {
   ctx.fillStyle = hz; ctx.save(); if (G.conn > 0 && settings.pickups !== "short") ctx.globalAlpha = 0.35; ctx.translate(vx, HOR); ctx.scale(1, 0.32); ctx.translate(-vx, -HOR); ctx.fillRect(vx - W * 0.25, HOR - W * 0.25, W * 0.5, W * 0.5); ctx.restore();
 
   drawFog();
-  if (settings.logo === "gantry") drawGantries();
+  if (settings.logo === "gantry" || settings.logo === "mix") drawGantries();
   if (settings.logo === "blimp") drawBlimp();
   const objs = G.objs.map(o => ({ o, rz: o.z - G.dist })).filter(a => a.rz > 1.5 && a.rz < 50).sort((a, b) => b.rz - a.rz);
   objs.filter(a => a.rz >= PZ).forEach(a => drawObj(a.o, a.rz));
@@ -716,7 +727,7 @@ function drawBuildings() {
         // vertical mullions
         for (let m = nz1 + 0.75; m < z2 - 0.3; m += 0.75) quad([[x, 0.45, m], [x, 0.45, m + 0.05], [x, h - 0.3, m + 0.05], [x, h - 0.3, m]], dark ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.35)");
       }
-      if (settings.logo === "wall") wallLogo(i, side, x, z1, z2, h);
+      if (settings.logo === "wall" || settings.logo === "mix") wallLogo(i, side, x, z1, z2, h);
       // roof cap
       quad([[x, h, nz1], [x, h, z2], [x, h + 0.08, z2], [x, h + 0.08, nz1]], shade(col, -0.25));
       if (fog > 0) quad([[x, 0, nz1], [x, 0, z2], [x, h + 0.08, z2], [x, h + 0.08, nz1]], `rgba(200,220,235,${fog * 0.85})`);
@@ -871,17 +882,16 @@ function showWelcome() {
 const ICON = {
   pay: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.8" y="7.2" width="14.4" height="9.6" rx="1.7"/><rect x="7" y="9.8" width="3.6" height="2.6" rx=".6" fill="currentColor" stroke="none"/><path d="M12.6 14.4h4.2"/></svg>`,
   conn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9.88 14.88A3 3 0 0 1 14.12 14.88M7.76 12.76A6 6 0 0 1 16.24 12.76M5.64 10.64A9 9 0 0 1 18.36 10.64"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>`,
-  opt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.4 17C10.8 17 13.2 7 18.6 7"/><circle cx="5.4" cy="17" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.6" cy="7" r="1.7" fill="currentColor" stroke="none"/></svg>`
+  opt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><path d="M4.8 11h5.3M13.9 11h5.3M12 13.9v5.4"/></svg>`
 };
-const PUPS = [["pay", "Fills your tank and pulls in coins"], ["conn", "Clears idling vans, marks hazards early"], ["opt", "Lights up the best route"]];
+const PUPS = [["pay", "Fills your tank and pulls in coins"], ["conn", "Clears idling vans, marks hazards early"], ["opt", "Drives itself around every obstacle"]];
 const icTile = k => `<span class="ic" style="background:${CAPS[k].color};color:${CAPS[k].fg}">${ICON[k]}</span>`;
 const pupsHTML = () => `<div class="pups"><h3>Grab the power-ups</h3>${PUPS.map(([k, t]) => `<div class="pup">${icTile(k)}<div><b>${CAPS[k].name}</b><small>${t}</small></div></div>`).join("")}</div>`;
-const LEDE = "Dodge the waste, jump the cones, grab the coins. 35 seconds to beat today’s high score.";
+const LEDE = "Drive through the city.<br>Beat today’s high score.";
 const formHTML = () => `
   <form class="form" id="f" novalidate>
     <h2>Ready to roll?</h2>
-    <p class="sub">Enter your email to get a player number and join the leaderboard.</p>
-    <label for="email">Your email</label>
+    <label for="email">Your email*</label>
     <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@company.com">
     <p class="err" id="err"></p>
     <p class="consent">${CONFIG.consent}</p>
@@ -1100,7 +1110,7 @@ function drawPower(o, sx, sy, s, rz) {
   const u = sz / 2;
   if (o.pu === "pay") { rr(sx - u * 0.6, y - u * 0.38, u * 1.2, u * 0.8, u * 0.14); ctx.stroke(); rr(sx - u * 0.42, y - u * 0.16, u * 0.3, u * 0.22, u * 0.05); ctx.fill(); ctx.beginPath(); ctx.moveTo(sx + u * 0.05, y + u * 0.2); ctx.lineTo(sx + u * 0.4, y + u * 0.2); ctx.stroke(); }
   if (o.pu === "conn") { for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(sx, y + u * 0.42, u * 0.24 * k, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke(); } ctx.beginPath(); ctx.arc(sx, y + u * 0.42, u * 0.09, 0, 7); ctx.fill(); }
-  if (o.pu === "opt") { ctx.beginPath(); ctx.moveTo(sx - u * 0.55, y + u * 0.42); ctx.bezierCurveTo(sx - u * 0.1, y + u * 0.42, sx + u * 0.1, y - u * 0.42, sx + u * 0.55, y - u * 0.42); ctx.stroke(); ctx.beginPath(); ctx.arc(sx - u * 0.55, y + u * 0.42, u * 0.13, 0, 7); ctx.arc(sx + u * 0.55, y - u * 0.42, u * 0.13, 0, 7); ctx.fill(); }
+  if (o.pu === "opt") { ctx.beginPath(); ctx.arc(sx, y, u * 0.6, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(sx, y, u * 0.15, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(sx - u * 0.6, y - u * 0.08); ctx.lineTo(sx - u * 0.15, y - u * 0.08); ctx.moveTo(sx + u * 0.15, y - u * 0.08); ctx.lineTo(sx + u * 0.6, y - u * 0.08); ctx.moveTo(sx, y + u * 0.15); ctx.lineTo(sx, y + u * 0.6); ctx.stroke(); }
   if (s > 24) PU_LABELS.push({ text: c.name, x: sx, y: y - sz * 0.62, fs: Math.max(11, Math.min(22, s * 0.11)), a: base });
 }
 function drawPuLabels() {
@@ -1133,13 +1143,18 @@ function demoSnapshot() {
 function showResult() {
   const snap = player && !player.preview ? frozenG : null;
   stopGame(); uiEl.className = "ui rs"; onWelcome = false;
-  if (!player) { player = previewPlayer(); player.score = 1840; player.stats = { pay: 2, conn: 1, opt: 1, idle: 4, dodged: 6, coins: 41, crashes: 1 }; player.status = "completed"; player.completedAt = new Date().toISOString(); }
+  if (!player) { player = previewPlayer(); player.score = 1840; player.stats = { pay: 2, conn: 1, opt: 1, idle: 4, dodged: 6, coins: 41, crashes: 1, missed: 12 }; player.status = "completed"; player.completedAt = new Date().toISOString(); }
   const b = board(player), st = player.stats || {};
+  const missed = st.missed || 0;
+  const missLine = missed > 0
+    ? `Optimizing your route could have netted you another <b>${missed} coin${missed === 1 ? "" : "s"}</b>.`
+    : `<b>Perfect route!</b> You didn't miss a single coin.`;
   /* Round 17: the tile shows how many times each power-up was picked up; bold is the name, the sentence sits below */
   const rows = [["pay", st.pay || 0], ["conn", st.conn || 0], ["opt", st.opt || 0]].map(([k, n]) => {
     const c = CAPS[k], tile = `<b>${n}</b>`;
     const title = c.name;
-    return `<div class="row"><span class="ic" style="background:${c.color};color:${c.fg}">${tile}</span><div><strong>${title}</strong><span>${c.msg}</span></div></div>`;
+    const sub = k === "opt" && n > 0 && st.dodged ? c.recap(st.dodged) + "." : c.msg;
+    return `<div class="row"><span class="ic" style="background:${c.color};color:${c.fg}">${tile}</span><div><strong>${title}</strong><span>${sub}</span></div></div>`;
   }).join("");
   const list = b.list.map((r, i) => `<li class="${r.id === player.id ? "me" : ""}"><span>${i + 1}. Player #${r.playerNo}</span><span>${r.score.toLocaleString()}</span></li>`);
   for (let i = list.length; i < 5; i++) list.push(`<li class="open"><span>${i + 1}. Open spot</span><span>–</span></li>`);
@@ -1150,24 +1165,26 @@ function showResult() {
         <div class="big">${player.score.toLocaleString()}</div>
         <div class="rank">${b.rank === 1 ? "Top score today!" : `#${b.rank} of ${b.total} today`}</div>
         <div class="pno">Player number <b>#${player.playerNo}</b></div>
+        ${nameHTML()}
         <div class="top5"><h3>Today’s top 5</h3><ol>${list.join("")}</ol></div>
       </div>
       <div class="side">
-        <div class="cvcard recap2"><h3>Your power-ups this round</h3>${rows}</div>
+        <div class="cvcard recap2"><h3>Your power-ups this round</h3>${rows}<div class="missed"><p>${missLine}</p></div></div>
         <div class="cta"><div class="qr has" aria-label="QR code: book a demo">${QR_SVG}</div><div><b>Scan to book a demo</b><span>Top scores win the prize. Live leaderboard on screen.</span></div></div>
         <button class="btn wide" id="np">New player</button>
       </div>
     </div>`;
-  $("#np").onclick = showWelcome;
-  clearTimeout(resultTimer); resultTimer = setTimeout(() => { if (!onWelcome && (!G || G.demo) && !staff.classList.contains("open")) showWelcome(); }, CONFIG.resultResetSeconds * 1000);
+  $("#np").onclick = () => { saveName(); showWelcome(); };
+  wireName();
+  armResultReset();
   /* Round 17: the self-driving round keeps playing behind the result cards */
   frozenG = null; startDemo(); playEl.classList.add("frozen");
 }
 
 /* ================= Round 4: three ways to show the logo ================= */
 settings.vehicle = "3"; $("#vehicle").value = "3";
-if (!settings.logo) settings.logo = "blimp";
-function setLogo(v) { if (!["gantry", "blimp", "wall", "none"].includes(v)) return; settings.logo = v; const s = $("#logo"); if (s) s.value = v; redrawFrozen(); }
+settings.logo = "mix"; /* Element Mobility logo: over-the-road billboards, alternating with signs on the buildings */
+function setLogo(v) { if (!["mix", "gantry", "blimp", "wall", "none"].includes(v)) return; settings.logo = v; const s = $("#logo"); if (s) s.value = v; redrawFrozen(); }
 window.setLogo = setLogo;
 $("#logo").value = settings.logo;
 $("#logo").onchange = e => setLogo(e.target.value);
@@ -1188,6 +1205,7 @@ function drawGantries() {
   const sp = 46, n0 = Math.ceil((G.dist + NEAR + 0.4) / sp);
   for (let n = n0 + 1; n >= n0; n--) {
     const z = n * sp - G.dist; if (z < NEAR + 0.4 || z > 47) continue;
+    if (settings.logo === "mix" && n % 2) continue;
     ctx.globalAlpha = fade(z);
     [-1, 1].forEach(sd => quad([[sd * 1.7 - 0.05, 0, z], [sd * 1.7 + 0.05, 0, z], [sd * 1.7 + 0.05, 3.3, z], [sd * 1.7 - 0.05, 3.3, z]], "#46505A"));
     quad([[-1.75, 3.17, z], [1.75, 3.17, z], [1.75, 3.29, z], [-1.75, 3.29, z]], "#46505A");
@@ -1266,7 +1284,7 @@ $("#hf").insertAdjacentHTML("beforeend", '<span class="paidtag"><svg viewBox="0 
 const POP = {
   pay: { t: "Element Pay!", b: "2x fuel savings. 1 fraud attempt blocked." },
   conn: { t: "Element Connect!", b: "Live data, live automation. No installation needed!" },
-  opt: { t: "Route Optimization!", b: "Routes dynamically optimized!<br>Faster arrival time." }
+  opt: { t: "Autonomous Mode!", b: "Your autonomous vehicle drives itself.<br>Sit back and relax." }
 };
 let popTimer = 0, msgOn = false, paidTimer = 0;
 /* Round 16: the first time each power-up is grabbed, the road stops while the explanation shows.
@@ -1452,8 +1470,8 @@ function askPin() {
 }
 function exportCsv() {
   const safe = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const rows = [["player", "email", "score", "element_pay", "element_connect", "route_optimization", "started", "completed", "tablet", "status"]]
-    .concat(records().map(r => [r.playerNo, r.email, r.score, r.stats ? r.stats.pay || 0 : "", r.stats ? r.stats.conn || 0 : "", r.stats ? r.stats.opt || 0 : "", r.startedAt || "", r.completedAt || "", r.tablet, r.status]));
+  const rows = [["player", "name", "email", "score", "element_pay", "element_connect", "autonomous_mode", "missed_coins", "started", "completed", "tablet", "status"]]
+    .concat(records().map(r => [r.playerNo, r.name || "", r.email, r.score, r.stats ? r.stats.pay || 0 : "", r.stats ? r.stats.conn || 0 : "", r.stats ? r.stats.opt || 0 : "", r.stats ? r.stats.missed || 0 : "", r.startedAt || "", r.completedAt || "", r.tablet, r.status]));
   const csv = rows.map(r => r.map(safe).join(",")).join("\n"), name = `fleet-rush-tablet-${settings.tablet}-${new Date().toISOString().slice(0, 10)}.csv`;
   try {
     const file = typeof File === "function" ? new File([csv], name, { type: "text/csv" }) : null;
@@ -1502,6 +1520,28 @@ function showResultOld() {
     </div>`;
   $("#np").onclick = showWelcome;
 }
+/* Optional player name at the end of the round, for the records only (staff view + CSV). Not shown on the leaderboard. */
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+function nameHTML() {
+  if (player && player.name) return `<div class="pname saved">Saved as <b>${esc(player.name)}</b></div>`;
+  return `<form class="pname" id="nf" novalidate><input id="pnm" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Add your name (optional)" aria-label="Your name (optional)"><button type="submit">Save</button></form>`;
+}
+function saveName() {
+  const el = document.getElementById("pnm"); if (!el || !player) return false;
+  const v = el.value.replace(/\s+/g, " ").trim().slice(0, 40); if (!v) return false;
+  player.name = v; saveRecord(player); return true;
+}
+function wireName() {
+  const f = document.getElementById("nf"); if (!f) return;
+  const inp = document.getElementById("pnm");
+  f.onsubmit = e => { e.preventDefault(); if (saveName()) { inp.blur(); f.outerHTML = nameHTML(); } };
+  /* typing keeps the result screen open */
+  ["focus", "input"].forEach(ev => inp.addEventListener(ev, armResultReset));
+}
+function armResultReset() {
+  clearTimeout(resultTimer);
+  resultTimer = setTimeout(() => { if (!onWelcome && (!G || G.demo) && !staff.classList.contains("open")) { saveName(); showWelcome(); } }, CONFIG.resultResetSeconds * 1000);
+}
 function previewPlayer() {
   return { id: "preview", preview: true, email: "preview@example.com", playerNo: settings.tablet === "A" ? 1234 : 5678, tablet: settings.tablet, status: "started", score: 0, stats: null };
 }
@@ -1511,14 +1551,14 @@ function openStaff(msg = "") {
   if (G) { settings.paused = true; $("#pause").checked = true; }
   const all = records(), pending = all.filter(r => r.sync !== "synced").length;
   const fmt = t => t ? new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
-  const res = r => r.stats ? `Pay ${r.stats.pay || 0}, Connect ${r.stats.conn || 0}, Route ${r.stats.opt || 0}` : "";
+  const res = r => r.stats ? `Pay ${r.stats.pay || 0}, Connect ${r.stats.conn || 0}, Autonomous ${r.stats.opt || 0}, Missed coins ${r.stats.missed || 0}` : "";
   staff.innerHTML = `
     <h3>Staff view</h3>
     <div class="meta">Tablet ${settings.tablet}. ${all.length} records on this device, ${pending} waiting to sync.</div>
     <div class="actions"><button id="sync">Sync now</button><button id="exp">Export CSV</button><button id="clr">Clear prototype data</button><button id="cls">Close</button><label class="tabsel">Tablet <select id="stab"><option value="A">A (1000–4999)</option><option value="B">B (5000–9999)</option></select></label><button id="rev">Show review bar</button></div>
     <div class="msg" id="smsg">${msg}</div>
-    <div class="tablewrap"><table><thead><tr><th>Player</th><th>Email</th><th>Score</th><th>Capabilities</th><th>Started</th><th>Completed</th><th>Tablet</th><th>Status</th><th>Sync</th></tr></thead>
-    <tbody>${all.slice().reverse().map(r => `<tr><td>#${r.playerNo}</td><td>${r.email}</td><td>${r.score}</td><td>${res(r)}</td><td>${fmt(r.startedAt)}</td><td>${fmt(r.completedAt)}</td><td>${r.tablet}</td><td>${r.status}</td><td>${r.sync}</td></tr>`).join("") || `<tr><td colspan="9">No players yet.</td></tr>`}</tbody></table></div>`;
+    <div class="tablewrap"><table><thead><tr><th>Player</th><th>Name</th><th>Email</th><th>Score</th><th>Capabilities</th><th>Started</th><th>Completed</th><th>Tablet</th><th>Status</th><th>Sync</th></tr></thead>
+    <tbody>${all.slice().reverse().map(r => `<tr><td>#${r.playerNo}</td><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${r.score}</td><td>${res(r)}</td><td>${fmt(r.startedAt)}</td><td>${fmt(r.completedAt)}</td><td>${r.tablet}</td><td>${r.status}</td><td>${r.sync}</td></tr>`).join("") || `<tr><td colspan="10">No players yet.</td></tr>`}</tbody></table></div>`;
   staff.classList.add("open");
   $("#cls").onclick = () => { staff.classList.remove("open"); settings.paused = false; $("#pause").checked = false; };
   $("#stab").value = settings.tablet;
